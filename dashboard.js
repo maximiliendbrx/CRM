@@ -8,7 +8,7 @@ function drawDashboard(){
   // Semaine en cours : du lundi au dimanche.
   const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7)),weekEnd=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+7),weekEndKey=chartDate(new Date(weekEnd.getFullYear(),weekEnd.getMonth(),weekEnd.getDate()-1)),todayKey=chartDate(now);
   const pending=db.followups.filter(f=>!f.done&&f.date&&f.date<=weekEndKey),overdue=pending.filter(f=>f.date<todayKey).length;
-  $('week-followup-count').textContent=pending.length;$('week-followup-note').textContent=overdue?`dont ${overdue} en retard`:'';
+  $('week-followup-count').textContent=pending.length;$('week-followup-note').textContent=overdue?`dont ${overdue} en retard`:'';if(overdue)$('week-followup-note').dataset.state='late';else delete $('week-followup-note').dataset.state;{const label=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);$('home-date').textContent=label.charAt(0).toUpperCase()+label.slice(1)}
   const weekCalls=(Array.isArray(db.coldCalls)?db.coldCalls:[]).filter(call=>{const d=new Date(call.date);return Number.isFinite(d.getTime())&&d>=weekStart&&d<weekEnd}).length,fmtDay=d=>new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short'}).format(d);
   $('week-call-count').textContent=weekCalls;$('week-call-note').textContent=`Du ${fmtDay(weekStart)} au ${fmtDay(new Date(weekEnd.getFullYear(),weekEnd.getMonth(),weekEnd.getDate()-1))}`;
   const coldCalls=Array.isArray(db.coldCalls)?db.coldCalls:[],coldIds=new Set(coldCalls.map(call=>call.id));

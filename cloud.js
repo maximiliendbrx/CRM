@@ -21,7 +21,7 @@
   const text=el('auth-message');text.textContent=message||'';text.classList.toggle('auth-error',!!isError);text.hidden=!message;
  }
  function unlock(){root.classList.remove('locked');root.dataset.role=role||'';safe(()=>checkAutomaticBackup())}
- function accountInfo(){el('account-info').textContent=user?`Connecté : ${user.email} · ${role==='admin'?'Administrateur':'Membre'}`:''}
+ function accountInfo(){el('account-info').textContent=user?`Connecté : ${user.email} (${role==='admin'?'administrateur':'membre'})`:''}
 
  // ---------- Fusion enregistrement par enregistrement (base = dernier état synchronisé) ----------
  const stable=value=>JSON.stringify(value,(key,val)=>val&&typeof val==='object'&&!Array.isArray(val)?Object.fromEntries(Object.entries(val).sort(([a],[b])=>a<b?-1:a>b?1:0)):val);

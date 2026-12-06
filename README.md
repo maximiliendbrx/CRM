@@ -29,6 +29,10 @@ Avec la connexion Supabase, la copie locale n'est qu'un cache de travail : la so
 
 Le dossier est prêt à être initialisé et poussé dans un dépôt GitHub. Aucune clé, jeton, fichier `.env` ou donnée réelle ne doit être ajouté au dépôt.
 
+## Design
+
+Identité « poste de réception » : fond pierre, texte et boutons en encre bleu-canard, et la couleur réservée aux états (voyants rouge = en retard, ambre = aujourd'hui, vert = fait). Titres et chiffres en Barlow Condensed, texte en Barlow. Les polices sont embarquées dans `fonts/` (licence SIL OFL, `fonts/LICENSE-Barlow.txt`) : aucune requête vers un service tiers. Toutes les couleurs et tailles sont des variables en tête de `styles.css`.
+
 ## Connexion et synchronisation (Supabase)
 
 L'accès au CRM exige une connexion : aucune donnée n'est chargée avant l'authentification et le site ne propose **aucune inscription**. La protection réelle des données repose sur la base : les règles Row Level Security (RLS) de `supabase-schema.sql` limitent le CRM aux membres autorisés (table `crm_members`). Le code du site, lui, reste public (GitHub Pages) : n'y mettez jamais de secret.
